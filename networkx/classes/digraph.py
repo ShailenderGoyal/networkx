@@ -699,6 +699,8 @@ class DiGraph(Graph):
         -----
         Adding an edge that already exists updates the edge data.
 
+        This is a hot path during graph construction and is called once per edge.
+
         Many NetworkX algorithms designed for weighted graphs use
         an edge attribute (by default `weight`) to hold a numerical value.
 
@@ -737,7 +739,7 @@ class DiGraph(Graph):
             self._succ[v] = self.adjlist_inner_dict_factory()
             self._pred[v] = self.adjlist_inner_dict_factory()
             self._node[v] = self.node_attr_dict_factory()
-        # add the edge
+        # add the edge, updating any existing edge data in place
         datadict = self._adj[u].get(v, self.edge_attr_dict_factory())
         datadict.update(attr)
         self._succ[u][v] = datadict
