@@ -699,6 +699,8 @@ class DiGraph(Graph):
         -----
         Adding an edge that already exists updates the edge data.
 
+        This is a hot path during graph construction and is called once per edge.
+
         Many NetworkX algorithms designed for weighted graphs use
         an edge attribute (by default `weight`) to hold a numerical value.
 
