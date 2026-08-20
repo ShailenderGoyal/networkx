@@ -739,7 +739,7 @@ class DiGraph(Graph):
             self._succ[v] = self.adjlist_inner_dict_factory()
             self._pred[v] = self.adjlist_inner_dict_factory()
             self._node[v] = self.node_attr_dict_factory()
-        # add the edge
+        # add the edge, updating any existing edge data in place
         datadict = self._adj[u].get(v, self.edge_attr_dict_factory())
         datadict.update(attr)
         self._succ[u][v] = datadict
